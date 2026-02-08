@@ -10,7 +10,6 @@ ini_set('display_errors', '1');
 
 // Include theme system
 require_once __DIR__ . '/../assets/STATICS/statics.php';
-require_once __DIR__ . '/../functions/theme_switcher.php';
 
 $u = USER::getById($_SESSION['user']['id'] ?? 0);
 if (isset($_GET['uid']) && in_array($u->role, ['CEO', 'CTO', 'SEC'], true)) {
@@ -1479,9 +1478,11 @@ $can_see_cases = in_array($u->role, ['SEC', 'CEO', 'CTO'], true);
               <select name="is_read" class="form-select">
                 <option value=""><?= e($payload['t']['status']) ?></option>
                 <option value="0" <?= $payload['filters']['is_read'] === 0 ? 'selected' : '' ?>>
-                  <?= e($payload['t']['new']) ?></option>
+                  <?= e($payload['t']['new']) ?>
+                </option>
                 <option value="1" <?= $payload['filters']['is_read'] === 1 ? 'selected' : '' ?>>
-                  <?= e($payload['t']['read']) ?></option>
+                  <?= e($payload['t']['read']) ?>
+                </option>
               </select>
             </div>
 
@@ -1490,9 +1491,11 @@ $can_see_cases = in_array($u->role, ['SEC', 'CEO', 'CTO'], true);
               <select name="has_files" class="form-select">
                 <option value=""><?= e($payload['t']['files_q']) ?></option>
                 <option value="1" <?= $payload['filters']['has_files'] === 1 ? 'selected' : '' ?>>
-                  <?= e($payload['t']['yes']) ?></option>
+                  <?= e($payload['t']['yes']) ?>
+                </option>
                 <option value="0" <?= $payload['filters']['has_files'] === 0 ? 'selected' : '' ?>>
-                  <?= e($payload['t']['no']) ?></option>
+                  <?= e($payload['t']['no']) ?>
+                </option>
               </select>
             </div>
 

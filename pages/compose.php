@@ -7,7 +7,6 @@ use MODELS\USER;
 use MODELS\PERMISSION;
 // Include theme system
 require_once __DIR__ . '/../assets/STATICS/statics.php';
-require_once __DIR__ . '/../functions/theme_switcher.php';
 
 $token = bin2hex(random_bytes(10));
 $u = USER::getById($_SESSION['user']['id'] ?? 0);

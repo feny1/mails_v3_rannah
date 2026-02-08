@@ -1,15 +1,15 @@
 <?php
-  include_once __DIR__ . '/../../../../../web/api/mails_classification/check.php';
+include_once __DIR__ . '/../../../../../web/api/mails_classification/check.php';
 
 function getClassification($mail_id)
 {
   static $cache = [];
-  
+
   // Check cache first
   if (isset($cache[$mail_id])) {
     return $cache[$mail_id];
   }
-  
+
   global $conn;
   // Only fetch required fields for speed
   $stmt = $conn->prepare("SELECT subject, body FROM messages WHERE id = ? LIMIT 1");
@@ -17,24 +17,25 @@ function getClassification($mail_id)
   $stmt->execute();
   $msg = $stmt->get_result()->fetch_assoc();
   $stmt->close();
-  
+
   if (!$msg) {
     $cache[$mail_id] = null;
     return null;
   }
-  
+
   // Fast classification
-  if(!function_exists('getClass')) {
-    function getClass($subject, $body) {
+  if (!function_exists('getClass')) {
+    function getClass($subject, $body)
+    {
       // Default stub function if the actual classification function is not available
       return 'Unclassified';
     }
   }
   $classification_result = getClass($msg['subject'] ?? '', $msg['body'] ?? '');
-  
+
   // Cache result
   $cache[$mail_id] = $classification_result ?? null;
-  
+
   return $cache[$mail_id];
   // return null;
 }
@@ -54,7 +55,7 @@ function redirect(string $path, array $params = []): void
 {
   // Build query safely
   if ($params) {
-    $sep  = (strpos($path, '?') !== false) ? '&' : '?';
+    $sep = (strpos($path, '?') !== false) ? '&' : '?';
     $path = $path . $sep . http_build_query($params);
   }
 
@@ -68,6 +69,15 @@ function redirect(string $path, array $params = []): void
 function is_logged_in()
 {
   return !empty($_SESSION['user']);
+}
+
+/**
+ * Get the current logged-in user data.
+ * @return array|null User data from session or null if not logged in.
+ */
+function current_user()
+{
+  return $_SESSION['user'] ?? null;
 }
 // change to full title
 function getFullJobTitle($shortTitle)
@@ -104,7 +114,7 @@ function getUnreadMailsCount($uid)
   $stmt->bind_param('i', $uid);
   $stmt->execute();
   $res = $stmt->get_result()->fetch_assoc();
-  return (int)($res['cnt'] ?? 0);
+  return (int) ($res['cnt'] ?? 0);
 }
 function getUnreadCasesCount()
 {
@@ -112,7 +122,7 @@ function getUnreadCasesCount()
   $stmt = $conn->prepare("SELECT COUNT(*) AS cnt FROM messages WHERE approved_by_transactions_officer = 0 AND is_case=1");
   $stmt->execute();
   $res = $stmt->get_result()->fetch_assoc();
-  return (int)($res['cnt'] ?? 0);
+  return (int) ($res['cnt'] ?? 0);
 }
 function getUsersIDs()
 {
@@ -135,11 +145,11 @@ function can_request_available($token): bool
   $count = $stmt->fetch();
   $stmt->close();
 
-  return (int)$count == 0;
+  return (int) $count == 0;
 }
 function detect_dir($text)
 {
-  return preg_match('/\p{Arabic}/u', (string)$text) ? 'rtl' : 'ltr';
+  return preg_match('/\p{Arabic}/u', (string) $text) ? 'rtl' : 'ltr';
 }
 
 
@@ -186,7 +196,7 @@ function clearUserSwToken($user_id)
 function refresh_current_user(): void
 {
   global $conn;
-  $uid = (int)$_SESSION['user']['id'];
+  $uid = (int) $_SESSION['user']['id'];
   $stmt = $conn->prepare("SELECT * FROM users WHERE id = ?");
   $stmt->bind_param('i', $uid);
   $stmt->execute();

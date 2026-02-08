@@ -2,9 +2,10 @@
 // pages/compose.php
 // Configuration inherited from index.php
 
+use MODELS\USER;
+
 // Include theme system
 require_once __DIR__ . '/../assets/STATICS/statics.php';
-require_once __DIR__ . '/../functions/theme_switcher.php';
 
 $token = bin2hex(random_bytes(10));
 $u = current_user();
@@ -1010,8 +1011,8 @@ $has_to_url = isset($_GET['to']) && is_numeric($_GET['to']) && (int) $_GET['to']
         </h1>
 
         <!-- Compose Form -->
-        <form method="post" action="functions/send.php"
-          onsubmit="this.querySelector('button').remove();" enctype="multipart/form-data" id="composeForm">
+        <form method="post" action="functions/send.php" onsubmit="this.querySelector('button').remove();"
+          enctype="multipart/form-data" id="composeForm">
           <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
           <input type="hidden" name="token" value="<?= $token ?>">
 
@@ -1019,7 +1020,7 @@ $has_to_url = isset($_GET['to']) && is_numeric($_GET['to']) && (int) $_GET['to']
              Recipients (search + select + chips)
              =========================== -->
           <label for="toSearch"><?= e(t('to')) ?>
-            <?= isset($_GET['to']) ? USER::getById($_GET['to'])['fullname'] : '' ?></label>
+            <?= isset($_GET['to']) ? (USER::getById($_GET['to'])->fullname ?? '') : '' ?></label>
           <div class="to-wrap">
             <!-- Search input (filters the select below) -->
             <input type="text" id="toSearch" class="input" placeholder="<?= e(t('selectUser')) ?>" autocomplete="off"

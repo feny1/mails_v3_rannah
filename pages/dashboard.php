@@ -11,7 +11,6 @@ ini_set('display_errors', '1');
 
 // Include theme system
 require_once __DIR__ . '/../assets/STATICS/statics.php';
-require_once __DIR__ . '/../functions/theme_switcher.php';
 require_once __DIR__ . '/../functions/configuration/functions.php';
 
 if (!function_exists('e')) {
