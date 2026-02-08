@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "alrannah-mails",
+  "private_key_id": "4561c43e84b2ed21778c121eca1e4efc10d8929b",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQC4VsyKJA31UP6w\naSvhWdotKWlgnuyIQsm/MgF7HwTCPrgzAeQNUxuVVXfNbLuk1X+2Kdts0mj5Dl9x\nXyBKbBi4LO650ARjey5vJzeZASv5j5WwYXAInltgxlY+kT6FVn1J1TkAmjm+gCZm\nBchlgb4UkN3cT1s4RSf3LtaxHfVCQRXciHbDKXTUbU86PsI38QvBKk46oPsJEMCg\n3JTcXFIYJj/Cv62fNrhGKhzkQ+LFyXi5+wBra8p9I7TmBWgOlNgAkefqVG3l/NVL\n8sytX4VRpr0c5+Rxx3JPb9y3k1ZfMTVVJB9KBialbL/tG1X1Xt8HI6Lqv+J3YEpi\nsCWNnMrXAgMBAAECggEAJk+f1ev1XLE3JYnOHVkzv2QWawbMiOs8i7iEV0bUkdxA\nIxW3BE/r8Sbgrbh17SWUE9NyL5UxTOXAT0siZmU94/Uurj590wEUXvSLGQkFzymY\nxh4SDzB+NEg0P2+nS0X05wXiAW6MJrvyfwyfn/0NeK+89F8nybORwU0iQJBF2z1Z\n8fvP0GKL57TEtXw3Ii1SYau+6/fWvkH75PWXZ+13VMszqEHD4MT+dMnrZhVV9yLA\nJeB7AT/VhTEicQkPdjfXWrzu/cQB/1Y6MEZv+unrH2134GoDiT32HGel+u8tCMTF\nDhGy7eKJ+T/1Jrsmp9vkQWiOdagjDB7yVwMub8/ASQKBgQDucRVGwILtAVkUJs1C\nbU8I8pezcTAxbq2e7BBXZrVnb4wRN79VVzbNu7jNLcTHcuwweDFGM+dCJy7DYf9y\nWWoztZ2XdShTcq/39yfk7nc/xZ+FE2BOk7MacVUmRftZM6asYJJ9poNvU+Vdy4Id\nQZomib+eMx6HDyIopJuQaJ8guQKBgQDF6dCMDl83VE/BurjX8Wrm/+ONxs3p62sg\nTDPqu259E+Tf9gXNZLsEpFqo3is0PL0GPIhGfZIIJus+GltMqI8Giw8yTnRFndH2\nWPtHgCu8gTNQ7J2CzepnjgD0vSXAmB2ESaszyeGw3cU/5Goao5zyp8I0IjJ/x8wv\nyIVOyOjgDwKBgQCFa1NLbqcT9QAiLYAHHmDuEcheyQP9dP/DgDW4oij5QspuS/JM\nz2tD/Tlv3Z9RNvYAPRDdRmetdX1OKISmOHAblREkUZMJ9o+OQYbaK7EgRvV2ohvu\ne+jo7+eEbf4xsJwfsj3l/wlmftxF+nzI4A9gZw2IePQpAIfNlCXTzSbVSQKBgGSb\nZkM8LxTuTBj8NWi4tZI19FQnApft76gcdKvXmeQFT+y1oN93XEaQ0fFT9vx3/9MC\nxHeo76orNpx8Q3slmIdH+3KkRSD6iDhFpX8EXbdWqmJx1eQfjxATNNM0r9NGwIJ1\n/Iy4DH2fTt0a3QEruOX1d5iO5cLlKxwDQBj7sr3rAoGBALR2TA1piELfifBGJHxX\nwopF04FeVgrrHShGCjik8UK4eTooxXBaEhMtsmDsB/uwcjVWYIG3guAr6cSXwr5m\nbfiGwjFhPm/mdU3o9iUkDoTju0uDXS9Xogz92pC98uvyKGY/5Y/7GGFxE4W6sQNF\nnl7SJCt2yZ/LzISxdOXZcykD\n-----END PRIVATE KEY-----\n",
+  "client_email": "firebase-adminsdk-fbsvc@alrannah-mails.iam.gserviceaccount.com",
+  "client_id": "103876020826334440304",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/firebase-adminsdk-fbsvc%40alrannah-mails.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}

@@ -1,0 +1,34 @@
+# Environment files
+.env
+
+# Log files
+*.log
+
+# Temporary files
+*.tmp
+*.bak
+
+# Cache files
+cache/
+tmp/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Upload files (you may want to keep these, adjust as needed)
+uploads/*.txt
+uploads/*.php
+uploads/docs/*
+
+# Vendor files (if using Composer)
+vendor/
+
+# Node modules (if using Node.js)
+node_modules/
