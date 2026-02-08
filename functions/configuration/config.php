@@ -8,7 +8,8 @@ error_reporting(E_ALL);
 require_once __DIR__ . "/env.php";
 
 // Expose common URL/config constants (fallbacks safe for development)
-$baseUrl = rtrim(($_ENV['BASE_URL'] ?? ($_ENV['API_HOST'] ? 'https://' . $_ENV['API_HOST'] : 'http://localhost')), '/');
+$baseUrl = $_ENV['BASE_URL'] ?? (isset($_ENV['API_HOST']) ? 'https://' . $_ENV['API_HOST'] : 'http://localhost');
+$baseUrl = rtrim($baseUrl, '/');
 define('BASE_URL', $baseUrl);
 define('MANAGE_URL', rtrim($_ENV['MANAGE_URL'] ?? ($baseUrl . '/manage'), '/'));
 define('ASSETS_URL', rtrim($_ENV['ASSETS_URL'] ?? ($baseUrl . '/assets'), '/'));
